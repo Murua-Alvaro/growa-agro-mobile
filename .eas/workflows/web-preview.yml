@@ -1,0 +1,5 @@
+name: Growa Agro web preview
+jobs:
+  deploy_web:
+    name: Deploy interactive web preview
+    type: deploy
