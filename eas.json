@@ -8,9 +8,7 @@
         "simulator": true
       },
       "android": {
-        "buildType": "apk",
-        "withoutCredentials": true,
-        "gradleCommand": ":app:assembleDebug"
+        "buildType": "apk"
       }
     },
     "production": {}
