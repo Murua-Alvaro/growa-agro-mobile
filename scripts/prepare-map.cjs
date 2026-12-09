@@ -1,0 +1,1 @@
+const fs=require('node:fs');fs.mkdirSync('public/vendor/leaflet',{recursive:true});for(const name of ['leaflet.js','leaflet.css'])fs.copyFileSync('node_modules/leaflet/dist/'+name,'public/vendor/leaflet/'+name);fs.cpSync('node_modules/leaflet/dist/images','public/vendor/leaflet/images',{recursive:true});console.log('LEAFLET_ASSETS_READY');

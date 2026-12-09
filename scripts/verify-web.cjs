@@ -2,3 +2,5 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 const w=JSON.parse(fs.readFileSync('dist/water-cache/catalog.json'));assert.equal(w.total,38641);let count=0;for(const item of w.datasets){const rows=JSON.parse(fs.readFileSync('dist/water-cache/'+item.id+'.json'));assert.equal(rows.length,item.records);count+=rows.length}assert.equal(count,w.total);assert(fs.existsSync('dist/audit-public.json'));console.log('WATER_WEB_EXPORT_VERIFIED',count);
 
 for(const [key,count] of [['crop',6651],['municipal',55948]]){const d=JSON.parse(fs.readFileSync('dist/national-cache/'+key+'.json'));assert.equal(d.rows.length,count);assert.equal(d.rows.reduce((s,r)=>s+r[d.columns.indexOf('registros')],0),879785)}console.log('NATIONAL_WEB_EXPORT_VERIFIED');
+
+for(const f of ['dist/satellite-map.html','dist/satellite-map.js','dist/vendor/leaflet/leaflet.js','dist/vendor/leaflet/leaflet.css'])assert(fs.existsSync(f)&&fs.statSync(f).size>0,'Missing map asset '+f);require('node:vm').newScript;new (require('node:vm').Script)(fs.readFileSync('dist/satellite-map.js','utf8'));console.log('SATELLITE_MAP_ASSETS_VERIFIED');
