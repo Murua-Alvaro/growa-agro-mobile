@@ -9,3 +9,5 @@ generated/
 *.keystore
 *.p12
 *.mobileprovision
+
+public/ndvi-cache/

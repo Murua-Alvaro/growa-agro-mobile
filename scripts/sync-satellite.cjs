@@ -1,0 +1,9 @@
+// Mirror only already published public NDVI products; failed sources remain explicit.
+const fs=require('node:fs'),z=require('node:zlib'),path=require('node:path');
+const ROOT='https://growa-ndvi-agricola-puntos-19283.onrender.com',OUT='public/ndvi-cache';
+fs.mkdirSync(OUT,{recursive:true});
+async function get(url){const r=await fetch(url,{signal:AbortSignal.timeout(18000)});if(!r.ok)throw Error('HTTP '+r.status);const b=Buffer.from(await r.arrayBuffer());if(b.length>25000000)throw Error('File limit');return b;}
+function json(b){return JSON.parse((b[0]===31&&b[1]===139?z.gunzipSync(b):b).toString('utf8'))}
+(async()=>{let catalog;try{catalog=json(await get(ROOT+'/ndvi-data/catalog.json'));if(!Array.isArray(catalog.states)||catalog.states.length!==32||catalog.months.length!==47)throw Error('Catalog contract');}catch(e){console.warn('NDVI catalog not mirrored:',e.message);return;}
+const valid=[];for(let i=0;i<catalog.states.length;i+=5){await Promise.all(catalog.states.slice(i,i+5).map(async m=>{try{if(!/^ndvi-data\/estado_\d{2}\.json\.gz$/.test(m.file))throw Error('Invalid source path');const d=json(await get(ROOT+'/'+m.file));if(String(d.state)!==String(m.code)||d.points.length!==m.points||d.months.length!==47||d.points.some(p=>!Array.isArray(p[9])||p[9].length!==47||p[10].length!==47))throw Error('Shard contract');const code=String(m.code).padStart(2,'0');fs.writeFileSync(path.join(OUT,'estado_'+code+'.json'),JSON.stringify(d));valid.push(code);}catch(e){console.warn('NDVI state '+m.code+': '+e.message)}}));}
+fs.writeFileSync(path.join(OUT,'catalog.json'),JSON.stringify({...catalog,mirrored_states:valid.sort(),mirror_method:'Published public source, no imputation'}));console.log('NDVI cache: '+valid.length+'/32 state shards');})().catch(e=>console.warn('NDVI sync skipped',e.message));
