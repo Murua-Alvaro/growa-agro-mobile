@@ -1,6 +1,6 @@
 {
   "name": "growa-agro-mobile",
-  "version": "0.10.0",
+  "version": "0.11.0",
   "private": true,
   "main": "index.js",
   "scripts": {
@@ -9,7 +9,7 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "check": "expo install --check",
-    "build:web": "node scripts/prepare-data.cjs && node scripts/prepare-map.cjs && python3 scripts/prepare-water.py && node scripts/sync-satellite.cjs && node scripts/cache-earth.cjs && node scripts/audit-public.cjs && expo export --platform web && node scripts/verify-web.cjs",
+    "build:web": "node scripts/prepare-data.cjs && node scripts/prepare-map.cjs && python3 scripts/prepare-water.py && node scripts/sync-satellite.cjs && node scripts/cache-earth.cjs && node scripts/audit-public.cjs && expo export --platform web && node scripts/verify-web.cjs && node scripts/test-earth-browser.cjs",
     "postinstall": "node scripts/prepare-data.cjs"
   },
   "dependencies": {
@@ -26,5 +26,9 @@
   },
   "engines": {
     "node": ">=22.13.0"
+  },
+  "devDependencies": {
+    "playwright-core": "1.51.1",
+    "@sparticuz/chromium": "133.0.0"
   }
 }
