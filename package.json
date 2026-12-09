@@ -1,6 +1,6 @@
 {
   "name": "growa-agro-mobile",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "private": true,
   "main": "index.js",
   "scripts": {
@@ -9,7 +9,7 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "check": "expo install --check",
-    "build:web": "node scripts/prepare-data.cjs && node scripts/sync-satellite.cjs && node scripts/audit-public.cjs && expo export --platform web && node scripts/verify-web.cjs",
+    "build:web": "node scripts/prepare-data.cjs && python3 scripts/prepare-water.py && node scripts/sync-satellite.cjs && node scripts/audit-public.cjs && expo export --platform web && node scripts/verify-web.cjs",
     "postinstall": "node scripts/prepare-data.cjs"
   },
   "dependencies": {
