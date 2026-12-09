@@ -1,0 +1,25 @@
+{
+  "expo": {
+    "name": "Growa Agro",
+    "slug": "growa-agro",
+    "owner": "alvaromuruams-team",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "android": {
+      "package": "com.growa.agro"
+    },
+    "ios": {
+      "bundleIdentifier": "com.growa.agro",
+      "supportsTablet": true
+    },
+    "web": {
+      "bundler": "metro"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "faa57e59-f611-45de-a6fc-624b4c065981"
+      }
+    }
+  }
+}
