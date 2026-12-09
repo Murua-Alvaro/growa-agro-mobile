@@ -11,3 +11,5 @@ generated/
 *.mobileprovision
 
 public/ndvi-cache/
+
+public/audit-public.json

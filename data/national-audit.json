@@ -1,0 +1,124 @@
+{
+  "source": {
+    "rows": 879785,
+    "columns": 23,
+    "states": 32,
+    "municipalities": 2452,
+    "crops": 362,
+    "crop_variety_pairs": 772,
+    "hashes_matched": 32,
+    "source": "DGSIAP_variedades_municipales_32_estados_2003_2025.zip",
+    "cycles": {
+      "Primavera-Verano": 381852,
+      "Perennes": 278583,
+      "Otoño-Invierno": 219350
+    },
+    "modalities": {
+      "Riego": 470659,
+      "Temporal": 409126
+    },
+    "years": {
+      "2003": 35731,
+      "2004": 36490,
+      "2005": 37743,
+      "2006": 37897,
+      "2007": 37984,
+      "2008": 37493,
+      "2009": 37460,
+      "2010": 38251,
+      "2011": 38254,
+      "2012": 38416,
+      "2013": 38915,
+      "2014": 38851,
+      "2015": 40216,
+      "2016": 39775,
+      "2017": 39969,
+      "2018": 39718,
+      "2019": 39797,
+      "2020": 31648,
+      "2021": 31803,
+      "2022": 40991,
+      "2023": 42465,
+      "2024": 40481,
+      "2025": 39437
+    },
+    "crop_counts": {
+      "2003": 272,
+      "2004": 275,
+      "2005": 281,
+      "2006": 282,
+      "2007": 286,
+      "2008": 292,
+      "2009": 280,
+      "2010": 290,
+      "2011": 297,
+      "2012": 288,
+      "2013": 303,
+      "2014": 295,
+      "2015": 303,
+      "2016": 300,
+      "2017": 300,
+      "2018": 293,
+      "2019": 289,
+      "2020": 78,
+      "2021": 78,
+      "2022": 304,
+      "2023": 302,
+      "2024": 290,
+      "2025": 288
+    }
+  },
+  "quality": {
+    "rows": 879785,
+    "columns": 24,
+    "exact_duplicates_all_columns": 0,
+    "states": 32,
+    "year_min": 2003,
+    "year_max": 2025,
+    "null_keys": {
+      "municipio_id": 0,
+      "Nomcultivo": 0,
+      "Nomvariedad": 0,
+      "Nomcicloproductivo": 0,
+      "Nommodalidad": 0,
+      "Nomunidad": 0
+    },
+    "invalid_numeric": {
+      "Sembrada": {
+        "missing": 0,
+        "negative": 0,
+        "nonfinite": 0
+      },
+      "Cosechada": {
+        "missing": 0,
+        "negative": 0,
+        "nonfinite": 0
+      },
+      "Volumenproduccion": {
+        "missing": 0,
+        "negative": 0,
+        "nonfinite": 0
+      },
+      "Valorproduccion": {
+        "missing": 0,
+        "negative": 0,
+        "nonfinite": 0
+      }
+    },
+    "harvest_gt_sown_rows": 2,
+    "explicit_aggregate_variety_labels": 0,
+    "duplicate_source_key_rows": 8,
+    "aggregated_rows": 811328,
+    "positive_valid_aggregates": 789904,
+    "test_alignment_pass": true,
+    "all_predictions_finite": true,
+    "test_key_sha256": "db86b51a21bec69e69eeed015db0e138fc32eced0ae094194892d856242d8d79",
+    "test_expected_counts": {
+      "2023": 39662,
+      "2024": 38238,
+      "2025": 36766
+    }
+  },
+  "date": "2026-12-06",
+  "sourceProject": "Growa | Estructura productiva agrícola de México"
+}
